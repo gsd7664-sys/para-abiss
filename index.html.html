@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Abiss 🤍</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #2b2f55, #121320);
+  font-family: 'Inter', sans-serif;
+  color: #ffffff;
+  display: flex;
+  overflow: hidden;
+}
+
+/* MENÚ */
+.menu {
+  width: 240px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+  backdrop-filter: blur(18px);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 8px 0 35px rgba(0,0,0,0.35);
+}
+
+.menu h2 {
+  font-weight: 600;
+  margin-bottom: 26px;
+}
+
+.menu button {
+  background: none;
+  border: none;
+  color: #ffffff;
+  text-align: left;
+  font-size: 1em;
+  padding: 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu button:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateX(6px);
+}
+
+/* CONTENIDO */
+.contenido {
+  flex: 1;
+  padding: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.14));
+  backdrop-filter: blur(20px);
+  padding: 52px;
+  border-radius: 36px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+}
+
+.oculto { display: none; }
+
+h1 { margin-top: 0; }
+
+/* CORAZÓN */
+.heart {
+  width: 120px;
+  height: 105px;
+  margin: 34px auto;
+  cursor: pointer;
+  animation: latido 1.3s infinite;
+  position: relative;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 90px;
+  background: #ff5a6e;
+  border-radius: 60px 60px 0 0;
+}
+
+.heart::before {
+  left: 60px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+.spotify {
+  margin-top: 30px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.bloque {
+  background: rgba(255,255,255,0.24);
+  padding: 20px;
+  border-radius: 22px;
+  margin-top: 22px;
+}
+
+textarea {
+  width: 100%;
+  border-radius: 16px;
+  border: none;
+  padding: 14px;
+  margin-top: 10px;
+  resize: none;
+}
+
+button.guardar {
+  margin-top: 10px;
+  padding: 8px 22px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+/* CONTADOR */
+.contador {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: rgba(255,255,255,0.3);
+  padding: 16px 22px;
+  border-radius: 18px;
+  font-size: 0.85em;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes latido {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+  <h2>🌙 Menú</h2>
+  <button onclick="mostrar('inicio')">💌 Inicio</button>
+  <button onclick="mostrar('mensajes')">✍️ Mensajes</button>
+  <button onclick="mostrar('datos')">📊 Datos curiosos</button>
+</div>
+
+<div class="contenido">
+  <div class="card">
+
+    <!-- INICIO -->
+    <div id="inicio">
+      <h1>Para Abiss 🤍</h1>
+
+      <p>
+        ¿Y te duele la cabeza?<br>
+        Ojalá que ya no 🤍<br><br>
+
+        Esto es solo un lugar tranquilo,<br>
+        hecho con cariño,<br>
+        para recordarte que pensé en ti.
+      </p>
+
+      <p>
+        El <strong style="color:#ffb3b3;">rojo</strong> es nuestro color especial.<br>
+        Cada vez que aparezca,<br>
+        significa: pensé en ti.
+      </p>
+
+      <div class="heart" onclick="mensajeAleatorio()"></div>
+      <p id="mensaje"></p>
+
+      <div class="spotify">
+        <iframe src="https://open.spotify.com/embed/track/2VhJ4nrPorAbySEgO4V0BS"
+        width="100%" height="80" frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media"></iframe>
+      </div>
+    </div>
+
+    <!-- MENSAJES -->
+    <div id="mensajes" class="oculto">
+      <h1>Mensajes ✍️</h1>
+
+      <div class="bloque">
+        <strong>Abiss</strong>
+        <textarea id="ella" rows="3"></textarea>
+        <button class="guardar" onclick="guardarElla()">Guardar</button>
+        <p id="ellaTexto"></p>
+      </div>
+
+      <div class="bloque">
+        <strong>Respuesta</strong>
+        <textarea id="yo" rows="3"></textarea>
+        <button class="guardar" onclick="guardarYo()">Guardar</button>
+        <p id="yoTexto"></p>
+      </div>
+    </div>
+
+    <!-- DATOS -->
+    <div id="datos" class="oculto">
+      <h1>Datos curiosos 📊</h1>
+      <p id="datosTexto"></p>
+    </div>
+
+  </div>
+</div>
+
+<div class="contador" id="contador"></div>
+
+<script>
+function mostrar(id) {
+  document.querySelectorAll('.card > div').forEach(d => d.classList.add('oculto'));
+  document.getElementById(id).classList.remove('oculto');
+}
+
+const mensajes = [
+  "Buenas noches, descansa y sueña lindo.",
+  "La luna es hermosa, pero tú iluminas distinto.",
+  "Las estrellas brillan, pero no como tú.",
+  "Que la noche te abrace con calma.",
+  "Ojalá hoy te sientas en paz.",
+  "Ni el cielo tiene tanto brillo como tu forma de ser."
+];
+
+function mensajeAleatorio() {
+  mensaje.textContent = mensajes[Math.floor(Math.random() * mensajes.length)];
+}
+
+function guardarElla() {
+  localStorage.setItem("ella", ella.value);
+  ellaTexto.textContent = ella.value;
+}
+
+function guardarYo() {
+  localStorage.setItem("yo", yo.value);
+  yoTexto.textContent = yo.value;
+}
+
+ellaTexto.textContent = localStorage.getItem("ella") || "";
+yoTexto.textContent = localStorage.getItem("yo") || "";
+
+/* CONTADOR COMPLETO */
+const inicio = new Date(2024, 9, 5, 0, 0, 0);
+
+function actualizarTiempo() {
+  const ahora = new Date();
+
+  let años = ahora.getFullYear() - inicio.getFullYear();
+  let meses = ahora.getMonth() - inicio.getMonth();
+  if (meses < 0) {
+    años--;
+    meses += 12;
+  }
+
+  const totalMeses = años * 12 + meses;
+  const diffMs = ahora - inicio;
+
+  const segundos = Math.floor(diffMs / 1000);
+  const minutos = Math.floor(segundos / 60);
+  const horas = Math.floor(minutos / 60);
+  const dias = Math.floor(horas / 24);
+
+  contador.innerHTML = `
+    ⏳ ${totalMeses} meses<br>
+    📆 ${dias} días<br>
+    ⏰ ${horas % 24} h ${minutos % 60} m ${segundos % 60} s
+  `;
+
+  datosTexto.innerHTML = `
+    Nos conocimos el <strong>5 de octubre de 2024</strong>.<br><br>
+    Han pasado <strong>${totalMeses} meses</strong> y <strong>${dias} días</strong>.<br><br>
+    No me arrepiento de nada.<br>
+    Me la he pasado súper bien contigo y espero que sigamos hablando. <br>
+    Ya no me vuelvas a dejar de hablar. <br>
+    Te quierooooo muchoooooooo 
+  `;
+}
+
+actualizarTiempo();
+setInterval(actualizarTiempo, 1000);
+</script>
+
+</body>
+</html>
